@@ -1,1 +1,646 @@
+<!DOCTYPE html>
 
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="千駄木M様">
+<title>千駄木M様 | Mediluna</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Hiragino Kaku Gothic ProN', sans-serif; background: #F0F2F5; color: #2A2A2A; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #1A3A5C; height: 52px; display: flex; }
+.nav-btn { flex: 1; height: 52px; border: none; background: none; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); border-bottom: 3px solid transparent; font-family: inherit; cursor: pointer; line-height: 1.3; padding: 4px 2px; }
+.nav-btn.on { color: #fff; border-bottom-color: #4ECDC4; }
+.pg { display: none; padding: 60px 14px 50px; }
+.pg.on { display: block; }
+.ph { background: linear-gradient(135deg, #1A3A5C, #2E6DA4); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; color: #fff; }
+.ph .br { font-size: 10px; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 3px; }
+.ph .tt { font-size: 19px; font-weight: 800; }
+.ph .sub { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; line-height: 1.5; }
+.card { background: #fff; border-radius: 12px; border: 1px solid #E8EBF0; margin-bottom: 12px; overflow: hidden; }
+.ch { padding: 10px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #F0F2F5; }
+.ch .ic { font-size: 15px; }
+.ch .ht { font-size: 13px; font-weight: 800; color: #1A3A5C; }
+.cb { padding: 12px 14px; }
+.ir { display: flex; padding: 7px 0; border-bottom: 1px solid #F5F5F5; gap: 8px; }
+.ir:last-child { border-bottom: none; }
+.il { font-size: 10px; font-weight: 700; color: #888; min-width: 80px; padding-top: 2px; }
+.iv { font-size: 13px; flex: 1; line-height: 1.6; }
+.ab { background: #FFF3F3; border: 1px solid #FFD0D0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.al { font-size: 10px; font-weight: 700; color: #C0392B; margin-bottom: 4px; }
+.ac { font-size: 13px; color: #C0392B; line-height: 1.7; }
+.wb { background: #FFFAF0; border: 1px solid #FFE0A0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.wl { font-size: 10px; font-weight: 700; color: #B8860B; margin-bottom: 4px; }
+.wc { font-size: 13px; color: #7A5500; line-height: 1.6; }
+.gb { background: #F0FFF4; border: 1px solid #B0E0C0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.gl { font-size: 10px; font-weight: 700; color: #27AE60; margin-bottom: 4px; }
+.gc { font-size: 13px; color: #1A5C35; line-height: 1.6; }
+.bb { background: #EEF4FF; border: 1px solid #B0C8F0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.bl2 { font-size: 10px; font-weight: 700; color: #2E6DA4; margin-bottom: 4px; }
+.bc { font-size: 13px; color: #1A3A5C; line-height: 1.6; }
+.dg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dc { background: #F8F9FA; border-radius: 8px; padding: 10px 12px; }
+.dcl { font-size: 10px; font-weight: 700; color: #888; margin-bottom: 5px; }
+.di { font-size: 12px; padding: 3px 0; border-bottom: 1px solid #eee; line-height: 1.4; }
+.di:last-child { border-bottom: none; }
+.stl { font-size: 11px; font-weight: 800; color: #1A3A5C; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #4ECDC4; }
+.ci { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F5F5F5; cursor: pointer; }
+.ci:last-child { border-bottom: none; }
+.cb2 { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #D0D5DD; background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.cb2.dn { background: #4ECDC4; border-color: #4ECDC4; }
+.cb2.dn::after { content: '✓'; color: #fff; font-size: 13px; font-weight: 800; }
+.ct { flex: 1; }
+.cm { font-size: 13px; line-height: 1.4; }
+.cm.dn { color: #aaa; text-decoration: line-through; }
+.cs { font-size: 11px; color: #666; margin-top: 3px; line-height: 1.5; }
+.ce { font-size: 10px; font-style: italic; color: #27AE60; margin-top: 2px; }
+.tag { display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 10px; margin-right: 4px; }
+.tr2 { background: #FFE8E8; color: #C0392B; }
+.ta2 { background: #FFF3DC; color: #E8A838; }
+.tg2 { background: #E8F8F0; color: #27AE60; }
+.tb2 { background: #E8F0FF; color: #2E6DA4; }
+.pb { background: #F0F2F5; border-radius: 20px; height: 8px; margin: 8px 0 4px; overflow: hidden; }
+.pf { background: linear-gradient(90deg, #4ECDC4, #2E6DA4); height: 100%; border-radius: 20px; transition: width 0.3s; }
+.pt { font-size: 11px; color: #888; text-align: right; }
+input, select, textarea { width: 100%; border-radius: 8px; border: 1.5px solid #E0E5EC; padding: 8px 10px; font-size: 13px; font-family: inherit; outline: none; background: #FAFBFC; color: #2A2A2A; -webkit-appearance: none; }
+input:focus, select:focus, textarea:focus { border-color: #4ECDC4; }
+textarea { resize: none; line-height: 1.6; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.fl { font-size: 10px; color: #888; font-weight: 700; margin-bottom: 4px; }
+.v2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.rb { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.rbt { padding: 6px 11px; border-radius: 20px; border: 1.5px solid #E0E5EC; background: #FAFBFC; font-size: 12px; color: #888; cursor: pointer; font-family: inherit; }
+.rbt.sr { border-color: #C0392B; background: #FFF3F3; color: #C0392B; font-weight: 700; }
+.rbt.sa { border-color: #E8A838; background: #FFFAF0; color: #E8A838; font-weight: 700; }
+.rbt.sg { border-color: #27AE60; background: #F0FFF4; color: #27AE60; font-weight: 700; }
+.sv { width: 100%; padding: 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, #1A3A5C, #2E6DA4); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 10px; }
+.sv.ok { background: linear-gradient(135deg, #27AE60, #4ECDC4); }
+.si { background: #fff; border-radius: 12px; border: 1px solid #E8EBF0; padding: 13px 14px; margin-bottom: 10px; cursor: pointer; }
+.sd { font-size: 14px; font-weight: 800; color: #1A3A5C; }
+.sn { font-size: 11px; color: #888; margin-top: 2px; }
+.sbg { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.sbad { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+.sp { font-size: 12px; color: #555; margin-top: 6px; line-height: 1.5; }
+.dl { float: right; background: none; border: 1px solid #ddd; border-radius: 6px; padding: 3px 8px; font-size: 11px; color: #888; cursor: pointer; font-family: inherit; }
+.empty { text-align: center; color: #888; font-size: 13px; padding: 40px 20px; line-height: 1.8; }
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1A3A5C; color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; z-index: 999; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <button class="nav-btn on" id="tab-info" onclick="go('info')">📋 基本情報</button>
+  <button class="nav-btn" id="tab-check" onclick="go('check')">✅ 当日確認</button>
+  <button class="nav-btn" id="tab-rec" onclick="go('rec')">🩺 記録</button>
+  <button class="nav-btn" id="tab-send" onclick="go('send')">📨 申し送り</button>
+</nav>
+
+<div class="pg on" id="pg-info">
+  <div class="ph">
+    <div class="br">MEDILUNA / ナース家政婦 千駄木案件</div>
+    <div class="tt">M様（男性）</div>
+    <div class="sub">肝硬変（進行あり）· 退院後在宅療養中<br>やよい訪問看護 / ひかりローケア / ナース家政婦 並走</div>
+  </div>
+  <div class="ab">
+    <div class="al">⚠️ 今すぐ読む 最重要事項</div>
+    <div class="ac">
+      ① <strong>両耳遠い → 大きめの声で</strong><br>
+      ② <strong>膝下脱力 → いきなり崩れ落ちる転倒リスク</strong><br>
+      ③ <strong>夕方〜夜に発熱しやすい → バイタル器具を必ず持参</strong><br>
+      ④ <strong>解熱剤：38℃以上でカロナール → 下がらなければ1時間以内にロキソニン（8時間あけて可）</strong><br>
+      ⑤ <strong>CRP高値・血液培養検査中（結果1週間かかる）</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">🏥</span><span class="ht">病歴・経過</span></div>
+    <div class="cb">
+      <div class="ir"><div class="il">主病名</div><div class="iv">肝硬変（かなり進行している・奥様より）</div></div>
+      <div class="ir"><div class="il">入院経過</div><div class="iv">1/16 日大入院 → 南千住病院転院 → 退院決定日に38℃発熱 → 4/16〜18退院</div></div>
+      <div class="ir"><div class="il">退院後</div><div class="iv">発熱継続。4/22 臨時往診（採血・血液培養・尿・心エコー・腹部エコー）。CRP高値確認。血液培養結果は1週間かかる</div></div>
+      <div class="ir"><div class="il">抗生剤</div><div class="iv">レボフロキサシン内服 → 4/23 内服中止・点滴へ変更（A0）</div></div>
+      <div class="ir"><div class="il">体温パターン</div><div class="iv">夕方〜夜に発熱しやすい。入院中から乱高下あり（本人も認識）。4/23実績：39.1→38.4→38.6→36.9→38.3（ロキソニン）→37.1→36.7</div></div>
+      <div class="ir"><div class="il">自覚症状</div><div class="iv">ふくらはぎの痛み・背部痛（医師：筋肉痛）、膝下の脱力感、手の振戦（神経内科フォロー予定）</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">🌡️</span><span class="ht">解熱剤フロー（医師指示・厳守）</span></div>
+    <div class="cb">
+      <div class="ab" style="margin-bottom:0">
+        <div class="al">解熱剤投与の手順</div>
+        <div class="ac">
+          38℃以上 → まず<strong>カロナール</strong><br>
+          下がらなければ<strong>1時間以内にロキソニン</strong>へ<br>
+          次の解熱剤まで<strong>8時間あけること</strong><br><br>
+          ★ 本人の意向：「カロナールとロキソニンどちらが効くかはその時による」<br>
+          → 本人に確認してから判断することが個別性の尊重につながる
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">💊</span><span class="ht">服薬内容と看護ポイント</span></div>
+    <div class="cb">
+      <div class="dg" style="margin-bottom:10px">
+        <div class="dc">
+          <div class="dcl">内服薬</div>
+          <div class="di">ビオスリー（整腸）</div>
+          <div class="di">リフキシミン（腸管除菌）</div>
+          <div class="di">モニラック（排便・アンモニア抑制）</div>
+          <div class="di">リーバクド（分岐鎖アミノ酸）</div>
+          <div class="di">アスパラK（カリウム補充）</div>
+          <div class="di">ランソプラゾール（胃保護）</div>
+          <div class="di">フェニソフェナジン</div>
+        </div>
+        <div class="dc">
+          <div class="dcl">VDS（別管理）</div>
+          <div class="di">デエビゴ（睡眠）</div>
+          <div class="di">モンテルカスト</div>
+          <div class="di">ナルクラフィン（掻痒感）</div>
+        </div>
+      </div>
+      <div class="bb" style="margin-bottom:0">
+        <div class="bl2">💡 薬の看護師視点（差別化ポイント）</div>
+        <div class="bc">
+          ・モニラック → 便秘はアンモニア産生増加 → <strong>肝性脳症の引き金</strong>。排便状況の確認が最重要<br>
+          ・リフキシミン → 腸内悪玉菌を抑えアンモニア産生を抑制<br>
+          ・リーバクド → 肝硬変ではBCAAが不足しやすく筋肉量維持に重要。倦怠感と関連<br>
+          ・ナルクラフィン → 肝硬変性掻痒感の治療薬。皮膚状態の観察を<br>
+          ・手の振戦 → 神経内科フォロー中。肝性脳症の羽ばたき振戦との鑑別が必要
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">🧠</span><span class="ht">肝硬変の病態と見逃せない合併症サイン</span></div>
+    <div class="cb">
+      <div class="bb" style="margin-bottom:10px">
+        <div class="bl2">📚 根拠（日本消化器病学会・日本肝臓学会 肝硬変診療ガイドライン2020）</div>
+        <div class="bc">非代償性肝硬変では黄疸・腹水・肝性脳症が出現。M様は「かなり進行」しており非代償期の可能性が高い。複数の合併症を念頭に置いたアセスメントが必要。</div>
+      </div>
+      <div class="ab" style="margin-bottom:8px">
+        <div class="al">🔴 肝性脳症（最重要・見逃し禁止）</div>
+        <div class="ac">
+          アンモニアが脳に蓄積して起こる意識障害。<strong>便秘・脱水・感染が引き金</strong>。<br>
+          初期サイン：昼夜逆転・ぼんやり・会話のつじつまが合わない・羽ばたき振戦<br>
+          ⚠️ M様の手の振戦は神経内科フォロー中だが<strong>肝性脳症との鑑別が重要</strong>
+        </div>
+      </div>
+      <div class="wb" style="margin-bottom:8px">
+        <div class="wl">🟡 腹水・浮腫</div>
+        <div class="wc">アルブミン低下で血管外に水が漏れる。腹部膨満・下腿浮腫として現れる。<strong>体重増加・腹囲増大は腹水増加のサイン</strong>。</div>
+      </div>
+      <div class="wb" style="margin-bottom:8px">
+        <div class="wl">🟡 食道・胃静脈瘤</div>
+        <div class="wc">門脈圧亢進による。<strong>黒色便（タール便）= 静脈瘤出血のサイン → 即報告</strong>。いきむ・重いものを持つ行為で破裂リスク。</div>
+      </div>
+      <div class="wb" style="margin-bottom:0">
+        <div class="wl">🟡 感染リスク</div>
+        <div class="wc">肝硬変患者は免疫機能低下で感染しやすい。現在も発熱・CRP高値あり。<strong>生の魚介類は避ける</strong>（ビブリオ菌感染リスク）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">🚶</span><span class="ht">ADL・本人の個別性（そのまま把握）</span></div>
+    <div class="cb">
+      <div class="ir"><div class="il">移動</div><div class="iv">歩行器使用（ベッド↔トイレは必ず歩行器）。キッチンへは使用しないことも。<strong>膝下脱力でいきなり崩れ落ちる転倒リスクあり</strong></div></div>
+      <div class="ir"><div class="il">自律性</div><div class="iv">「トイレ行きます」「お昼の準備お願いします」と必ず自分から声かけしてくれる。<strong>主体的な方。意思決定を尊重することが信頼につながる</strong></div></div>
+      <div class="ir"><div class="il">解熱の意向</div><div class="iv"><strong>「カロナールとロキソニンどちらが効くかはその時による」と本人が自分で判断している</strong>。本人の感覚を聞いてから実施を</div></div>
+      <div class="ir"><div class="il">食事</div><div class="iv">食欲はあるが1回の量は少ない。小腹が空いたらメイバランス（BCAA含有）。お茶碗・お箸は水切りラック内</div></div>
+      <div class="ir"><div class="il">内服</div><div class="iv">薬カレンダーから自分で取り出す。粉薬はオブラートに包む。振戦で時間かかることあり → <strong>急かさず待つ</strong></div></div>
+      <div class="ir"><div class="il">睡眠</div><div class="iv">テレビを見たり時々眠ったりを繰り返す（4/24記録より）。昼夜逆転の有無を確認</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">🛁</span><span class="ht">清潔ケア判断ガイド（エビデンスベース）</span></div>
+    <div class="cb">
+      <div class="gb" style="margin-bottom:10px">
+        <div class="gl">✅ 判断フロー</div>
+        <div class="gc">
+          Step1：バイタル測定（体温・血圧・SpO2）<br>
+          Step2：「シャワー浴びたいですか？タオルで拭くだけにしますか？」と<strong>必ず本人に選んでもらう</strong><br>
+          Step3：37.5℃以上 or 倦怠感強い → <strong>清拭・着替えに変更</strong><br>
+          Step4：問題なければシャワー介助（5〜10分以内）<br>
+          Step5：シャワー後 → <strong>バイタル再測定 + 30分休息 + 水分摂取</strong>
+        </div>
+      </div>
+      <div class="bb" style="margin-bottom:10px">
+        <div class="bl2">📚 根拠（肝炎・肝硬変患者の清潔ケア）</div>
+        <div class="bc">
+          ・湯温は<strong>38〜40℃</strong>（42℃以上は血圧上昇・体力消耗が強く禁忌）<br>
+          ・シャワー時間は<strong>5〜10分以内</strong>（長時間は体力消耗↑）<br>
+          ・入浴後は体温が一時的に上昇 → <strong>午後の発熱リスクが増す可能性</strong><br>
+          ・浮腫のある皮膚は脆弱 → やさしく拭く・保湿する<br>
+          ・シャワー後は<strong>脱水予防のため水分摂取を促す</strong>
+        </div>
+      </div>
+      <div class="wb" style="margin-bottom:10px">
+        <div class="wl">⚠️ 転倒リスク（シャワー時）</div>
+        <div class="wc">膝下脱力あり。浴室内は特に危険。<strong>必ず側について見守る</strong>。シャワーチェアの使用を検討。立ち上がり時は手を添えて。</div>
+      </div>
+      <div class="gb" style="margin-bottom:0">
+        <div class="gl">💡 奥様へのアドバイス（家族ができること）</div>
+        <div class="gc">
+          ・シャワーは<strong>午前〜昼の体力がある時間帯</strong>が望ましい（夕方は発熱しやすいため）<br>
+          ・湯温は38〜40℃。熱いお湯は避けること<br>
+          ・「今日はどうしますか？」と<strong>必ず本人に選んでもらう</strong><br>
+          ・シャワー後は30分ベッドで休んでもらう<br>
+          ・<strong>便秘に注意</strong>（モニラックを忘れずに）→ 便秘は脳症の引き金になる<br>
+          ・黒っぽい便が出たらすぐ訪問看護師へ連絡を
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">👩</span><span class="ht">奥様・チームの状況</span></div>
+    <div class="cb">
+      <div class="ir"><div class="il">奥様の特徴</div><div class="iv"><strong>几帳面で細かいことが気になるタイプ</strong>。メモを書いてご主人に当日の予定を説明し、ご主人の意見を尊重した話し方をしている</div></div>
+      <div class="ir"><div class="il">奥様の不安</div><div class="iv">「夕方〜夜にかけて体調が悪くなっている気がする」→ <strong>バイタルの時刻・数値を必ず記録・報告することが安心につながる</strong></div></div>
+      <div class="ir"><div class="il">奥様のニーズ</div><div class="iv">「家族として行う場合のアドバイスをいただくことでも心強い」→ <strong>看護師視点のアドバイスを積極的に伝えることが付加価値</strong></div></div>
+      <div class="ir"><div class="il">時間管理</div><div class="iv">奥様の出発5〜10分前に入室。「早く来た分早く帰って」という発言あり → <strong>時間厳守が信頼につながる</strong></div></div>
+      <div class="ir"><div class="il">チーム体制</div><div class="iv">やよい訪問看護（平日8:30〜17:30 / 緊急080-1004-6586）、ひかりローケア、ナース家政婦が並走</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">🏠</span><span class="ht">お宅の情報</span></div>
+    <div class="cb">
+      <div class="ir"><div class="il">電子レンジ</div><div class="iv">左ダイヤル→「レンジ」、右ダイヤルでW数・時間セット。<strong>使用後はコンセントを必ず抜く</strong></div></div>
+      <div class="ir"><div class="il">ゴミ捨て場</div><div class="iv">1階エレベーター降りて左の通路、右側</div></div>
+      <div class="ir"><div class="il">ディスポ用品</div><div class="iv">奥様より「必要があれば使って」。手袋・エプロンが和室にあり。ただし<strong>自分でも持参すること</strong></div></div>
+      <div class="ir"><div class="il">バイタル器具</div><div class="iv"><strong>室内にバイタルグッズなし → 毎回必ず持参</strong></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ic">⭐</span><span class="ht">時給+500円の根拠となる看護師アクション</span></div>
+    <div class="cb">
+      <div class="gb" style="margin-bottom:0">
+        <div class="gl">Medilunaが提供できる付加価値</div>
+        <div class="gc">
+          <strong>1. 先読みのアセスメント</strong><br>
+          「夕方に熱が出やすい」→ バイタル推移を記録し、パターンを可視化して報告<br><br>
+          <strong>2. 異常の早期発見</strong><br>
+          手の振戦増強・黒色便・意識変化 → 肝性脳症の前兆を見逃さない<br><br>
+          <strong>3. 奥様への具体的アドバイス</strong><br>
+          「家族として行う場合のアドバイスが心強い」という奥様のニーズに応える<br><br>
+          <strong>4. 多職種との橋渡し</strong><br>
+          やよい訪問看護・ひかりローケアとの情報連携を積極的に行う<br><br>
+          <strong>5. 記録の質で信頼を積む</strong><br>
+          毎回「前回との比較」ができる記録が、看護師としての判断力を証明する
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-check">
+  <div class="ph">
+    <div class="br">MEDILUNA / 千駄木M様</div>
+    <div class="tt">当日確認チェックリスト</div>
+    <div class="sub">訪問ごとにリセットして使用</div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="cb" style="padding:12px 14px">
+      <div class="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+      <div class="pt" id="pt">0 / 0 完了</div>
+    </div>
+  </div>
+  <div class="card"><div class="ch"><span class="ic">🔴</span><span class="ht">入室直後（最優先）</span></div><div class="cb" id="c-urgent"></div></div>
+  <div class="card"><div class="ch"><span class="ic">🧠</span><span class="ht">看護師アセスメント（差別化ポイント）</span></div><div class="cb" id="c-assess"></div></div>
+  <div class="card"><div class="ch"><span class="ic">🛁</span><span class="ht">清潔ケア</span></div><div class="cb" id="c-bath"></div></div>
+  <div class="card"><div class="ch"><span class="ic">🍱</span><span class="ht">食事・内服・水分</span></div><div class="cb" id="c-meal"></div></div>
+  <div class="card"><div class="ch"><span class="ic">👩</span><span class="ht">奥様・チーム連携</span></div><div class="cb" id="c-family"></div></div>
+  <div class="card"><div class="ch"><span class="ic">📝</span><span class="ht">退室前確認</span></div><div class="cb" id="c-exit"></div></div>
+  <button class="sv" onclick="resetChk()" style="background:linear-gradient(135deg,#888,#aaa)">チェックをリセット（次の訪問へ）</button>
+</div>
+
+<div class="pg" id="pg-rec">
+  <div class="ph">
+    <div class="br">MEDILUNA / 千駄木M様</div>
+    <div class="tt">訪問記録・アセスメント</div>
+    <div class="sub">看護師視点で記録する（時給+500円の根拠）</div>
+  </div>
+  <div class="fr">
+    <div><div class="fl">訪問日</div><input type="date" id="r-date"></div>
+    <div><div class="fl">担当者名</div><input type="text" id="r-nurse" placeholder="お名前"></div>
+  </div>
+  <div class="fr">
+    <div><div class="fl">開始時間</div><input type="text" id="r-start" placeholder="08:00"></div>
+    <div><div class="fl">終了時間</div><input type="text" id="r-end" placeholder="13:00"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ic">💓</span><span class="ht">バイタルサイン</span></div>
+    <div class="cb">
+      <div class="v2">
+        <div><div class="fl">体温（℃）</div><input type="text" id="v-t" placeholder="36.5"></div>
+        <div><div class="fl">脈拍（回/分）</div><input type="text" id="v-p" placeholder="72"></div>
+      </div>
+      <div class="v2">
+        <div><div class="fl">血圧（mmHg）</div><input type="text" id="v-b" placeholder="120/70"></div>
+        <div><div class="fl">SpO2（%）</div><input type="text" id="v-s" placeholder="98"></div>
+      </div>
+      <div class="fr">
+        <div><div class="fl">測定時刻</div><input type="text" id="v-tm" placeholder="10:30"></div>
+        <div><div class="fl">解熱剤使用</div>
+          <div class="rb">
+            <button class="rbt" onclick="sel(this,'sg')">なし</button>
+            <button class="rbt" onclick="sel(this,'sa')">カロナール</button>
+            <button class="rbt" onclick="sel(this,'sr')">ロキソニン</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ic">🧠</span><span class="ht">看護師アセスメント</span></div>
+    <div class="cb">
+      <div class="stl">意識・認知（肝性脳症の早期発見）</div>
+      <div style="margin-bottom:10px">
+        <div class="fl">意識・会話の様子（前回比較）</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">明瞭・普段通り</button>
+          <button class="rbt" onclick="sel(this,'sa')">やや混乱・ぼんやり</button>
+          <button class="rbt" onclick="sel(this,'sr')">昼夜逆転・見当識障害</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">手の振戦（いつもと比較）</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">変化なし</button>
+          <button class="rbt" onclick="sel(this,'sa')">やや増強</button>
+          <button class="rbt" onclick="sel(this,'sr')">著明に増強</button>
+        </div>
+      </div>
+      <div class="stl">消化器・腹部</div>
+      <div style="margin-bottom:10px">
+        <div class="fl">腹部膨満・腹水</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">なし・変化なし</button>
+          <button class="rbt" onclick="sel(this,'sa')">やや膨満</button>
+          <button class="rbt" onclick="sel(this,'sr')">著明・増強</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">下腿浮腫</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">なし</button>
+          <button class="rbt" onclick="sel(this,'sa')">軽度あり</button>
+          <button class="rbt" onclick="sel(this,'sr')">著明</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">黄疸（皮膚・白目）</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">なし・変化なし</button>
+          <button class="rbt" onclick="sel(this,'sa')">やや黄染</button>
+          <button class="rbt" onclick="sel(this,'sr')">著明・増強</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">排便確認（便秘は肝性脳症の引き金）</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">普通便・毎日あり</button>
+          <button class="rbt" onclick="sel(this,'sa')">便秘気味</button>
+          <button class="rbt" onclick="sel(this,'sr')">黒色便・血便</button>
+        </div>
+      </div>
+      <div class="stl">転倒リスク</div>
+      <div style="margin-bottom:10px">
+        <div class="fl">ふらつき・脱力感</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">変化なし</button>
+          <button class="rbt" onclick="sel(this,'sa')">やや増強</button>
+          <button class="rbt" onclick="sel(this,'sr')">著明・転倒リスク高</button>
+        </div>
+      </div>
+      <div class="stl">清潔ケア</div>
+      <div style="margin-bottom:10px">
+        <div class="fl">実施内容</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">シャワー介助</button>
+          <button class="rbt" onclick="sel(this,'sa')">清拭・着替え</button>
+          <button class="rbt" onclick="sel(this,'sg')">口腔ケア</button>
+          <button class="rbt" onclick="sel(this,'sa')">体調不良で実施せず</button>
+          <button class="rbt" onclick="sel(this,'sr')">本人が拒否</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">ケア時の様子・皮膚状態</div>
+        <textarea id="r-bath" rows="2" placeholder="シャワー時の反応・皮膚状態（掻痒感・浮腫の状態）・体力の様子..."></textarea>
+      </div>
+      <div class="stl">総合アセスメント</div>
+      <div style="margin-bottom:10px">
+        <div class="fl">本日の総合状態（前回比較）</div>
+        <div class="rb">
+          <button class="rbt" onclick="sel(this,'sg')">安定・変化なし</button>
+          <button class="rbt" onclick="sel(this,'sa')">要観察・やや変化あり</button>
+          <button class="rbt" onclick="sel(this,'sr')">要報告・悪化傾向</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">本人の言葉・意向（そのまま記録）</div>
+        <textarea id="r-word" rows="2" placeholder="「今日は少し楽です」「昨夜は熱が出た」など本人の言葉をそのまま..."></textarea>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">看護師としての判断・気になる点・申し送り</div>
+        <textarea id="r-note" rows="4" placeholder="前回との変化・肝性脳症の前兆はないか・チームへの申し送り..."></textarea>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="fl">奥様へ伝えたこと・家族へのアドバイス</div>
+        <textarea id="r-fam" rows="3" placeholder="奥様への報告内容・薬の管理・排便・シャワーの判断基準など..."></textarea>
+      </div>
+      <div style="margin-bottom:0">
+        <div class="fl">次回訪問者へのポイント</div>
+        <textarea id="r-next" rows="2" placeholder="次回特に注意してほしいこと・確認事項..."></textarea>
+      </div>
+    </div>
+  </div>
+  <button class="sv" id="r-sv" onclick="saveRec()">この記録を保存する</button>
+</div>
+
+<div class="pg" id="pg-send">
+  <div class="ph">
+    <div class="br">MEDILUNA / 千駄木M様</div>
+    <div class="tt">申し送り履歴</div>
+    <div class="sub">過去の記録 · 前回との比較に活用</div>
+  </div>
+  <div id="send-list"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var CHECKS = [
+  {g:'urgent',items:[
+    {id:'c1',tag:'tr2',tl:'必須',m:'バイタル測定（体温・血圧・脈拍・SpO2）',s:'器具は持参。測定時刻も必ず記録する',e:'夕方に発熱しやすいパターンあり。体温の変化を前回と比較する'},
+    {id:'c2',tag:'tr2',tl:'必須',m:'入室時の全身状態・顔色・表情を観察',s:'前回との変化を比較。意識・会話は普段通りか',e:'会話のつじつまが合わない・ぼんやり → 肝性脳症の初期サインの可能性'},
+    {id:'c3',tag:'tr2',tl:'必須',m:'大きめの声で体調確認の声かけ',s:'「昨夜はよく眠れましたか？」「熱は出ましたか？」',e:'本人は自分から声かけしてくれる。会話のトーン・内容の変化に注目'},
+  ]},
+  {g:'assess',items:[
+    {id:'c4',tag:'tr2',tl:'必須',m:'転倒リスク確認（ふらつき・脱力感）',s:'「膝下に力が入らない」→ いきなり崩れる可能性。歩行時は必ず側で見守る',e:'看護師視点：ふらつきの程度を前回と比較して記録する'},
+    {id:'c5',tag:'ta2',tl:'重要',m:'排便確認（便秘は肝性脳症の引き金）',s:'「昨日排便はありましたか？」と確認。モニラック服用中',e:'黒色便（タール便）があれば即報告 → 静脈瘤出血の可能性'},
+    {id:'c6',tag:'ta2',tl:'重要',m:'腹部膨満・下腿浮腫の観察',s:'腹水・浮腫の増悪は肝硬変進行のサイン',e:'アルブミン低下による腹水。下腿をやさしく押してみる'},
+    {id:'c7',tag:'ta2',tl:'重要',m:'黄疸の観察（皮膚・白目）',s:'ビリルビン上昇で白目・皮膚が黄色くなる',e:'掻痒感の訴えを確認（ナルクラフィン服用中）'},
+    {id:'c8',tag:'ta2',tl:'重要',m:'手の振戦の変化を確認',s:'神経内科フォロー中。いつもより増強していないか',e:'振戦増強＋意識変化 → 肝性脳症の可能性。即報告を検討'},
+    {id:'c9',tag:'tr2',tl:'必須',m:'38℃以上：解熱剤フローに従う',s:'まずカロナール → 下がらなければ1時間以内にロキソニン',e:'「今日はカロナールとロキソニンどちらが効きそうですか？」と本人に確認してから判断'},
+  ]},
+  {g:'bath',items:[
+    {id:'c10',tag:'ta2',tl:'重要',m:'清潔ケアの判断（バイタル確認後・本人の意向を確認）',s:'「シャワーにしますか？タオルで拭くだけにしますか？」と必ず本人に選んでもらう',e:'37.5℃以上・倦怠感強い場合は清拭に変更'},
+    {id:'c11',tag:'ta2',tl:'重要',m:'シャワー時：湯温38〜40℃・5〜10分以内',s:'42℃以上は禁忌。転倒に注意。浴室内は必ず側で見守る',e:'シャワー後 → バイタル再測定＋30分休息＋水分摂取'},
+    {id:'c12',tag:'tg2',tl:'確認',m:'浮腫部位の皮膚状態確認・保湿',s:'浮腫があると皮膚が脆弱。やさしく拭いて保湿する',e:''},
+  ]},
+  {g:'meal',items:[
+    {id:'c13',tag:'tg2',tl:'確認',m:'食事準備・摂取量の確認',s:'冷凍食品チン提供。1回の量は少ない。小腹が空いたらメイバランス',e:'BCAA含有のメイバランスは肝硬変患者に適している'},
+    {id:'c14',tag:'tg2',tl:'確認',m:'内服確認（薬カレンダーから自分で取り出す）',s:'粉薬はオブラートに包む。振戦で時間かかることあり → 急かさず待つ',e:''},
+    {id:'c15',tag:'tg2',tl:'確認',m:'水分摂取を促す',s:'麦茶を準備。「水分はしっかり飲めていますか？」と確認',e:'脱水は肝性脳症の引き金になる'},
+  ]},
+  {g:'family',items:[
+    {id:'c16',tag:'tb2',tl:'連携',m:'奥様への報告：バイタル値・本日の状態を伝える',s:'「今日の体温は○℃でした。前回より□でした」と具体的に',e:'奥様は「夕方に体調が悪くなっている気がする」と不安。データで安心させることが信頼につながる'},
+    {id:'c17',tag:'tb2',tl:'連携',m:'奥様へのアドバイスを伝える',s:'薬の管理・排便・シャワーの判断基準などを看護師視点で説明',e:'「家族として行う場合のアドバイスが心強い」という奥様のニーズに応える'},
+    {id:'c18',tag:'tb2',tl:'連携',m:'チームへの申し送り事項を記録',s:'変化があれば訪問看護師へ連絡。複数事業所並走のため情報共有が重要',e:''},
+  ]},
+  {g:'exit',items:[
+    {id:'c19',tag:'tb2',tl:'記録',m:'このアプリに記録を入力する',s:'バイタル・アセスメント・奥様へのアドバイス・次回への申し送り',e:'記録の質が看護師としての判断力を証明する'},
+    {id:'c20',tag:'tb2',tl:'記録',m:'消耗品の残量確認・必要なら奥様へ声かけ',s:'朝は慌ただしいのでこちらから先に確認する',e:''},
+  ]}
+];
+
+var cs={};
+function initCs(){try{cs=JSON.parse(localStorage.getItem('cs-chk')||'{}')}catch(e){cs={};}}
+function saveCs(){localStorage.setItem('cs-chk',JSON.stringify(cs));}
+function resetChk(){if(!confirm('チェックをリセットしますか？'))return;cs={};saveCs();buildChk();showToast('リセットしました');}
+
+function buildChk(){
+  var total=0,done=0;
+  ['urgent','assess','bath','meal','family','exit'].forEach(function(g){
+    var el=document.getElementById('c-'+g);
+    if(!el)return;
+    el.innerHTML='';
+    var grp=CHECKS.find(function(c){return c.g===g;});
+    if(!grp)return;
+    grp.items.forEach(function(item){
+      total++;
+      var isDone=cs[item.id]||false;
+      if(isDone)done++;
+      var div=document.createElement('div');
+      div.className='ci';
+      div.innerHTML='<div class="cb2'+(isDone?' dn':'')+'"></div><div class="ct"><div class="cm'+(isDone?' dn':'')+'"><span class="tag '+item.tag+'">'+item.tl+'</span>'+item.m+'</div><div class="cs">'+item.s+'</div>'+(item.e?'<div class="ce">💡 '+item.e+'</div>':'')+'</div>';
+      div.onclick=function(){cs[item.id]=!cs[item.id];saveCs();buildChk();};
+      el.appendChild(div);
+    });
+  });
+  var pct=total?Math.round(done/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pt').textContent=done+' / '+total+' 完了';
+}
+
+function sel(btn,cls){
+  var row=btn.parentElement;
+  row.querySelectorAll('.rbt').forEach(function(b){b.classList.remove('sr','sa','sg');});
+  btn.classList.add(cls);
+}
+
+function saveRec(){
+  var date=document.getElementById('r-date').value;
+  var nurse=document.getElementById('r-nurse').value.trim();
+  if(!date||!nurse){showToast('訪問日と担当者名を入力してください');return;}
+  var recs=getRecs();
+  var id=Date.now().toString();
+  recs[id]={id:id,date:date,nurse:nurse,
+    start:document.getElementById('r-start').value,
+    end:document.getElementById('r-end').value,
+    temp:document.getElementById('v-t').value,
+    pulse:document.getElementById('v-p').value,
+    bp:document.getElementById('v-b').value,
+    spo2:document.getElementById('v-s').value,
+    vtime:document.getElementById('v-tm').value,
+    bath:document.getElementById('r-bath').value,
+    word:document.getElementById('r-word').value,
+    note:document.getElementById('r-note').value,
+    fam:document.getElementById('r-fam').value,
+    next:document.getElementById('r-next').value,
+    savedAt:new Date().toISOString()
+  };
+  localStorage.setItem('cs-recs',JSON.stringify(recs));
+  var btn=document.getElementById('r-sv');
+  btn.textContent='✓ 保存しました';btn.classList.add('ok');
+  showToast('記録を保存しました！');
+  setTimeout(function(){btn.textContent='この記録を保存する';btn.classList.remove('ok');},2000);
+}
+
+function getRecs(){try{return JSON.parse(localStorage.getItem('cs-recs')||'{}')}catch(e){return{}}}
+
+function renderSend(){
+  var recs=Object.values(getRecs()).sort(function(a,b){return b.date.localeCompare(a.date);});
+  var el=document.getElementById('send-list');
+  if(!recs.length){el.innerHTML='<div class="empty">まだ記録がありません。<br>訪問後に「記録」タブから入力してください。<br><br>記録が蓄積されると<br>前回との比較が可能になります。</div>';return;}
+  el.innerHTML=recs.map(function(r){
+    var badges='';
+    if(r.temp){var t=parseFloat(r.temp);badges+='<span class="sbad '+(t>=38?'br2':t>=37.5?'ba2':'bg2')+'">体温'+r.temp+'℃</span>';}
+    if(r.bp)badges+='<span class="sbad bb2">血圧'+r.bp+'</span>';
+    var preview=(r.note||r.word||'記録なし').slice(0,60)+'…';
+    return '<div class="si" onclick="viewRec(\''+r.id+'\')"><div style="display:flex;justify-content:space-between;align-items:center"><span class="sd">'+fmtDate(r.date)+(r.start?' '+r.start:'')+(r.end?'〜'+r.end:'')+'</span><button class="dl" onclick="delRec(event,\''+r.id+'\')">削除</button></div><div class="sn">担当：'+r.nurse+'</div>'+(badges?'<div class="sbg">'+badges+'</div>':'')+'<div class="sp">'+preview+'</div></div>';
+  }).join('');
+}
+
+function viewRec(id){
+  var r=getRecs()[id];if(!r)return;
+  var msg='【'+fmtDate(r.date)+'】\n担当：'+r.nurse+'\n';
+  if(r.temp)msg+='体温：'+r.temp+'℃ ';
+  if(r.bp)msg+='血圧：'+r.bp+' ';
+  if(r.pulse)msg+='脈拍：'+r.pulse+'\n';
+  if(r.word)msg+='\n本人の言葉：\n'+r.word;
+  if(r.note)msg+='\n\n看護師アセスメント：\n'+r.note;
+  if(r.fam)msg+='\n\n奥様へのアドバイス：\n'+r.fam;
+  if(r.next)msg+='\n\n次回への申し送り：\n'+r.next;
+  alert(msg);
+}
+
+function delRec(e,id){
+  e.stopPropagation();
+  if(!confirm('削除しますか？'))return;
+  var recs=getRecs();delete recs[id];
+  localStorage.setItem('cs-recs',JSON.stringify(recs));
+  renderSend();showToast('削除しました');
+}
+
+function go(tab){
+  ['info','check','rec','send'].forEach(function(t){
+    document.getElementById('pg-'+t).classList.toggle('on',t===tab);
+    document.getElementById('tab-'+t).classList.toggle('on',t===tab);
+  });
+  if(tab==='send')renderSend();
+  if(tab==='check')buildChk();
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2200);
+}
+
+function today(){return new Date().toISOString().slice(0,10);}
+
+function fmtDate(s){
+  if(!s)return'—';
+  var d=new Date(s+'T00:00:00');
+  var days=['日','月','火','水','木','金','土'];
+  return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+days[d.getDay()]+'）';
+}
+
+initCs();
+buildChk();
+document.getElementById('r-date').value=today();
+</script>
+
+</body>
+</html>
